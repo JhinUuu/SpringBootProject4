@@ -4,6 +4,7 @@ import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
 import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.apache.catalina.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -70,7 +71,6 @@ public class UserRestController {
         userByEmail.setName(userDetail.getName());
         return userRepository.save(userByEmail);
     }
-
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteUser(@PathVariable Long id) {
